@@ -40,10 +40,10 @@ main div input{
     width: 80%;
 }
 
-input#btn{
+input#btnLogin{
     padding: 10px;
     height: auto;
-    width: 95%;
+    width: 90%;
 }
 
 main div a {

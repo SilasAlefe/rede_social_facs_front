@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>SocialFacs</title>
     <link rel="stylesheet" href="models/styles/global.css">
 </head>
 <body>
     <main>
         <div id="login">
             <h1>Login</h1>
-            <input type="text" name="Usuario" id="usuario" placeholder="Usuario">
-            <input type="password" name="Senha" id="senha" placeholder="Senha">
-            <input type="submit" value="Login" id="btn">
+            <input type="text" name="Usuario" id="usuario" placeholder="Usuario" required>
+            <input type="password" name="Senha" id="senha" placeholder="Senha" required minlength="9" maxlength="9">
+            <input type="submit" value="Login" id="btnLogin">
             <a href="cadastro.html">Criar Cadastro</a>
         </div>
     </main>
