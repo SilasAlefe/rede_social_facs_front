@@ -1,22 +1,44 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SocialFacs</title>
+    <title>Login | Fofofacs</title>
+    <!-- Importando uma fonte cursiva do Google Fonts para simular a logo clássica de redes sociais -->
+    <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="models/styles/global.css">
 </head>
 <body>
-    <main>
-        <div id="login">
-            <h1>Login</h1>
-            <input type="text" name="Usuario" id="usuario" placeholder="Usuario" required>
-            <input type="password" name="Senha" id="senha" placeholder="Senha" required minlength="9" maxlength="9">
-            <input type="submit" value="Login" id="btnLogin">
-            <a href="cadastro.html">Criar Cadastro</a>
+
+    <main class="wrapper">
+        <!-- Card Superior: Login -->
+        <div class="card login-card">
+            <h1 class="brand-logo">Fofofacs</h1>
+            
+            <form class="login-form">
+                <p id="user-passw-inc">* Usuário ou senha incorreto</p>
+                <div class="input-group">
+                    <input type="text" class="login-input" id="usuario" placeholder="nome de usuário" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" class="login-input" id="senha" placeholder="Senha" required>
+                </div>
+                <button type="submit" class="login-btn" id="btnLogin">Entrar</button>
+            </form>
+
+            <div class="divider">
+                <span>OU</span>
+            </div>
+
+            <a href="#" class="forgot-password">Esqueceu a senha?</a>
+        </div>
+
+        <!-- Card Inferior: Criar Cadastro -->
+        <div class="card signup-card">
+            <p>Não tem uma conta? <a href="cadastro.html">Cadastre-se</a></p>
         </div>
     </main>
 
-    <script src="models/script.js"></script>
+    <script src="models/script/scriptLogin.js"></script>
 </body>
 </html>

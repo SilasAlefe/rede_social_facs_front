@@ -1,18 +1,31 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SocialFacs</title>
+    <title>Cadastro | Fofofacs</title>
+    <!-- Importando uma fonte cursiva do Google Fonts para simular a logo clássica de redes sociais -->
+    <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="models/styles/global.css">
 </head>
 <body>
-    <main>
-        <div id="login">
-            <h1>Cadastro</h1>
-            <input type="submit" value="Gerar Perfil Anônimo" id="btnLogin">
-            <a href="login.html">Já tenho um perfil</a>
+
+    <main class="wrapper">
+        <!-- Card Superior: Login -->
+        <div class="card login-card">
+            <span style="font-size: 0.8em; color: red; visibility: hidden;" id="err-Cad">Erro ao criar usuário, tente novamente</span>
+            <span id="userr" style=" text-align: left;"></span>
+            <span id="password" style=" text-align: left;"></span>
+            <span id="alert" style=" text-align: center; font-size: 0.7em; color: blueviolet; padding: 0px 40px 0px 40px;"></span>
+            <button type="submit" class="login-btn" id="login-btn">Gerar Cadastro</button>
+            <div class="divider">
+                <span>OU</span>
+            </div>
+
+            <a href="login.html" class="forgot-password">Voltar para o <span style="color: #0095f6; font-weight: 600; font-size: 14px;">Login</span></a>
         </div>
     </main>
+
+    <script src="models/script/scriptCad.js"></script>
 </body>
 </html>

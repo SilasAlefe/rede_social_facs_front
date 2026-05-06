@@ -1,55 +1,175 @@
 @charset "UTF-8";   
-
-*{
-    margin: 0;
-    padding: 0;
+/* --- RESET BÁSICO --- */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
 }
 
-body{
-    background-color: rgb(79, 87, 201);    
+body {
+/* Fundo azul claro conforme solicitado */
+background-color: #E8F4FD; 
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+color: #262626;
 }
 
-main{
-    height: 100vh;
-    width: 100vw;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-div{
-    width: 80vw;
-   
-    background-color: white;
-
-    display: flex;
-    flex-flow: column;
-    align-items: center;
-}
-div h1{
-    width: 100%;
-    text-align: center;
-    color: rgb(0, 0, 88);
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 20px;
+main #err-Cad{
+    display: block;
 }
 
-main div input{
-    padding: 5px;
-    height: 20px;
-    margin: 5px 0px;
-    width: 80%;
+/* --- CONTAINER PRINCIPAL --- */
+.wrapper {
+width: 100%;
+max-width: 350px;
+display: flex;
+flex-direction: column;
+gap: 10px; /* Espaçamento entre os dois cards */
 }
 
-input#btnLogin{
-    padding: 10px;
-    height: auto;
-    width: 90%;
+/* --- ESTILO DOS CARDS (Painéis brancos) --- */
+.card {
+background-color: #ffffff;
+border: 1px solid #dbdbdb;
+border-radius: 1px;
+padding: 40px 0;
 }
 
-main div a {
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 10px 0px;
+#user-passw-inc{
+    font-size: 0.7em;
+    color: red;
+    visibility: hidden;
 }
 
+.login-card {
+display: flex;
+flex-direction: column;
+align-items: center;
+}
 
+/* --- LOGO --- */
+.brand-logo {
+font-family: 'Grand Hotel', cursive;
+font-size: 3rem;
+margin-bottom: 35px;
+color: #000;
+letter-spacing: 1px;
+}
 
+/* --- FORMULÁRIO --- */
+.login-form {
+width: 100%;
+display: flex;
+flex-direction: column;
+padding: 0 40px;
+gap: 6px;
+}
+
+.input-group {
+width: 100%;
+}
+
+.login-input {
+width: 100%;
+background-color: #fafafa;
+border: 1px solid #dbdbdb;
+border-radius: 3px;
+padding: 9px 8px 7px;
+font-size: 12px;
+outline: none;
+transition: border 0.2s ease;
+}
+
+.login-input:focus {
+border-color: #a8a8a8;
+}
+
+.login-input::placeholder {
+color: #8e8e8e;
+}
+
+/* --- BOTÃO DE LOGIN --- */
+.login-btn {
+margin-top: 8px;
+background-color: #0095f6;
+color: white;
+border: none;
+border-radius: 8px;
+padding: 8px;
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+transition: background-color 0.2s ease;
+}
+
+.login-btn:hover {
+background-color: #1877f2;
+}
+
+/* --- DIVISOR "OU" --- */
+.divider {
+display: flex;
+align-items: center;
+width: calc(100% - 80px); /* Respeitando o padding de 40px de cada lado */
+margin: 18px 40px;
+}
+
+.divider::before,
+.divider::after {
+content: "";
+flex: 1;
+height: 1px;
+background-color: #dbdbdb;
+}
+
+.divider span {
+margin: 0 18px;
+color: #737373;
+font-size: 13px;
+font-weight: 600;
+}
+
+/* --- ESQUECEU A SENHA --- */
+.forgot-password {
+color: #00376b;
+font-size: 12px;
+text-decoration: none;
+margin-top: 12px;
+}
+
+/* --- CARD DE CADASTRO (Footer) --- */
+.signup-card {
+padding: 20px 0;
+text-align: center;
+font-size: 14px;
+}
+
+.signup-card p {
+margin: 0;
+}
+
+.signup-card a {
+color: #0095f6;
+text-decoration: none;
+font-weight: 600;
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 450px) {
+body {
+    /* Em telas muito pequenas, o Insta remove a borda e o fundo para focar no conteúdo */
+    background-color: #ffffff;
+}
+.card {
+    border: none;
+}
+.wrapper {
+    max-width: 100%;
+}
+.signup-card {
+    border-top: 1px solid #dbdbdb;
+}
+}
