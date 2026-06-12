@@ -1,0 +1,271 @@
+/* =========================
+           VARIÁVEIS & RESET
+           ========================= */
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --cor-principal: #0095f6;
+            --text-color: #333;
+            --apple-radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Fundo colorido para destacar o efeito de vidro */
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* =========================
+           CONTAINER PRINCIPAL (Mobile)
+           ========================= */
+        #app {
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            max-height: 850px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(255,255,255,0.1));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            background: #0095f6;
+            color: white;
+        }
+
+        /* =========================
+           ÁREA DE CONTEÚDO
+           ========================= */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 100px; /* Espaço para o menu inferior */
+            scrollbar-width: thin;
+            background-color: white;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================
+           ESTILOS DE VIDRO (GLASS)
+           ========================= */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--apple-radius);
+            padding: 16px;
+            margin-bottom: 20px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(5px);
+            border-radius: 14px;
+            padding: 10px 16px;
+            font-size: 1rem;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            font-weight: 500;
+        }
+
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px); /* Efeito Flutuante */
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        }
+
+        .glass-btn:active {
+            transform: translateY(0);
+        }
+
+        /* =========================
+           FEED (Telas Esquerda)
+           ========================= */
+        .post-header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+
+        .img-placeholder {
+            width: 100%;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px dashed var(--glass-border);
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: rgba(0,0,0,0.4);
+            margin-bottom: 15px;
+        }
+
+        .post-text {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* =========================
+           CRIAR POST (Tela Direita Sup)
+           ========================= */
+        .glass-input {
+            width: 100%;
+            min-height: 100px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 15px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-color);
+            resize: none;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        .glass-input::placeholder {
+            color: rgba(0,0,0,0.4);
+        }
+
+        .create-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .create-actions .glass-btn {
+            flex: 1;
+        }
+
+        /* =========================
+           MODAL (Tela Direita Inf)
+           ========================= */
+        .modal-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            width: 80%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.6);
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* =========================
+           MENU INFERIOR
+           ========================= */
+        .bottom-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            background: var(--glass-bg);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .nav-item {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-4px); /* Botões flutuantes no menu */
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }

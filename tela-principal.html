@@ -1,11 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Fofofacs - Rede Social</title>
+    <link rel="stylesheet" href="models/styles/telaprincipal.css">
 </head>
 <body>
-    
+
+    <div id="app">
+        <header>Fofofacs</header>
+
+        <main>
+            <div id="view-feed" class="view active">
+                <article class="glass-card">
+                    <div class="post-header">
+                        <button class="glass-btn" style="padding: 4px 10px;" onclick="openModal()">•••</button>
+                    </div>
+                    <div class="img-placeholder">IMG</div>
+                    <p class="post-text">Texto da postagem demonstrativa acompanhando o wireframe de baixa fidelidade...</p>
+                    <div class="post-actions">
+                        <button class="glass-btn">👍</button>
+                        <button class="glass-btn">💬</button>
+                    </div>
+                </article>
+            </div>
+
+            <div id="view-create" class="view">
+                <div class="glass-card">
+                    <input type="file" id="imgNewPost" name="imgNewPost" style="visibility: hidden;">
+                    </input>
+                    <label for="imgNewPost" class="img-placeholder" style="height: 150px;">📷</label>
+                    <textarea id="post-input" class="glass-input" placeholder="Escreva seu texto..."></textarea>
+                    <div class="create-actions">
+                        <button class="glass-btn" id="btn-Postar" style="background: rgba(100, 200, 100, 0.4);" onclick="alert('Postado!')">Postar</button>
+                        <button class="glass-btn" style="background: rgba(255, 100, 100, 0.4);" onclick="clearInput()">Limpar</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="options-modal" class="modal-overlay">
+            <div class="modal-content glass-card">
+                <button class="close-btn" onclick="closeModal()">✖</button>
+                <button class="glass-btn">Salvar Post</button>
+                <button class="glass-btn" style="color: #d9534f; border-color: rgba(217, 83, 79, 0.3);">Denunciar</button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" id="btn-feed" onclick="switchView('feed', this)">📰</div>
+            <div class="nav-item" onclick="switchView('create', this)">➕</div>
+            <div class="nav-item" onclick="alert('Página de salvos')">🔖</div>
+        </nav>
+    </div>
+
+<script src="models/script/scriptPrincipal.js"></script>
 </body>
 </html>
