@@ -40,12 +40,18 @@ const btnfeed = document.querySelector("#btn-feed")
 btnfeed.addEventListener("click", showposts)
 
 async function showposts(){
+
     const res = await fetch("http://localhost:3000/showPosts", {
         method: "GET",
         headers: {
             "Authorization": `Bearer ${token}`,
             "Content-Type": "application/json"},
     })
+
+    if (res.status === 401 || res.status === 500) {
+        localStorage.removeItem("token");
+        window.location.href = "login.html";
+    }
     const dado = await res.json()
     const feed = document.querySelector("#view-feed");
     let htmlPosts = "";
@@ -91,13 +97,17 @@ btnPostar.addEventListener("click", newPost)
 
 async function newPost(){
     const NewImg = document.querySelector("#imgNewPost")
-    const textPost = document.querySelector("#post-input")
+    const textPost = document.querySelector("#post-input").value
 
     const res = await fetch("http://localhost:3000/newPost", {
         method: "POST",
-        //Continuar amanhã
+        headers: {
+            "Authorization": `Bearer ${token}`,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            content: textPost,
+            imgUrl: "null"
+        })
     })
 }
-
-
-//!!Problema de segurança, exceto na area de login, não há testagem de validade do token, apenas de existencia!! Pois depois que eu recebi não testo a validade dele no front, com o objetivo de forçar deslogar, do jeito que tá, no maximo ele não vai conseguir fazer nada no back, implementar isso depois.
