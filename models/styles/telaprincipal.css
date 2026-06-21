@@ -269,3 +269,158 @@
             transform: translateY(-4px); /* Botões flutuantes no menu */
             box-shadow: 0 6px 15px rgba(0,0,0,0.1);
         }
+
+        /* =========================
+           ÁREA DE COMENTÁRIOS
+           ========================= */
+        .comments-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(4px);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .comments-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Cabeçalho do painel de comentários */
+        .comments-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .comments-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .comments-close-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .comments-close-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .comments-close-btn:focus-visible {
+            outline: 2px solid var(--cor-principal);
+            outline-offset: 2px;
+        }
+
+        /* Lista de comentários (rolável) */
+        .comments-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 20px;
+            scrollbar-width: thin;
+        }
+
+        /* Mensagem exibida quando não há comentários */
+        .comments-empty {
+            text-align: center;
+            color: rgba(0, 0, 0, 0.4);
+            font-size: 0.9rem;
+            padding: 40px 0;
+        }
+
+        /* Comentário individual */
+        .comment-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+        }
+
+        .comment-text {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: var(--text-color);
+        }
+
+        /* Rodapé com campo de envio de comentário */
+        .comments-footer {
+            display: flex;
+            gap: 10px;
+            padding: 12px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--glass-border);
+            align-items: center;
+        }
+
+        .comments-footer .comment-input {
+            flex: 1;
+            min-width: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 10px 15px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            outline: none;
+            resize: none;
+            min-height: 40px;
+            max-height: 80px;
+        }
+
+        .comments-footer .comment-input::placeholder {
+            color: rgba(0, 0, 0, 0.4);
+        }
+
+        .comments-footer .comment-submit-btn {
+            background: var(--cor-principal);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .comments-footer .comment-submit-btn:hover {
+            background: #0077cc;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 149, 246, 0.3);
+        }
+
+        .comments-footer .comment-submit-btn:active {
+            transform: translateY(0);
+        }
