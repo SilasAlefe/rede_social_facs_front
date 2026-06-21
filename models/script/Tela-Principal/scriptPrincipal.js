@@ -35,7 +35,7 @@ function clearInput() {
 }
 
 
-// Buscando posts
+// Buscando posts ---------------------------------------------------
 const btnfeed = document.querySelector("#btn-feed")
 btnfeed.addEventListener("click", showposts)
 
@@ -66,7 +66,7 @@ async function showposts(){
                         <div class="img-placeholder"><img src="${post.imageUrl}" style="width:100%; height:100%; object-fit:cover; border-radius:16px;"></div>
                         <p class="post-text">${post.content}</p>
                         <div class="post-actions">
-                            <button class="glass-btn">👍${post.curtidas}</button>
+                            <button class="glass-btn" onclick="curtirPost('${post.id}')">👍${post.curtidas}</button>
                             <button class="glass-btn">💬</button>
                         </div>
                     </article>
@@ -78,8 +78,8 @@ async function showposts(){
                         </div>
                         <p class="post-text">${post.content}</p>
                         <div class="post-actions">
-                            <button class="glass-btn">👍${post.curtidas}</button>
-                            <button class="glass-btn">💬</button>
+                            <button class="glass-btn" onclick="curtirPost('${post.id}')">👍${post.curtidas}</button>
+                            <button class="glass-btn" >💬</button>
                         </div>
                     </article>
         `
@@ -90,7 +90,7 @@ async function showposts(){
 
 showposts()
 
-// Fazendo postagens
+// Fazendo postagens ---------------------------------------------------
 
 const btnPostar = document.querySelector("#btn-Postar")
 btnPostar.addEventListener("click", newPost)
@@ -98,6 +98,11 @@ btnPostar.addEventListener("click", newPost)
 async function newPost(){
     const NewImg = document.querySelector("#imgNewPost")
     const textPost = document.querySelector("#post-input").value
+
+    if (!textPost) {
+        alert("Escreva algo antes de postar!");
+        return; 
+    }
 
     const res = await fetch("http://localhost:3000/newPost", {
         method: "POST",
@@ -109,5 +114,42 @@ async function newPost(){
             content: textPost,
             imgUrl: "null"
         })
+    })
+
+    if (res.ok) {
+        clearInput(); // Limpa a caixinha de texto
+        showposts(); // Chama a função que busca os posts atualizados no banco
+    } else {
+        alert("Erro ao publicar o post. Tente novamente.");
+    }
+}
+
+//Curtindo Post ---------------------------------------------------
+async function curtirPost(postId){
+    try{
+    const res = await fetch("http://localhost:3000/newLike", {
+        method: "PUT",
+        headers: {
+            "Authorization": `Bearer ${token}`,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            id: postId})
+    })
+    } catch(err){
+        console.log("Erro ao curtir:", err)
+    }
+}
+
+//Comentando Post ---------------------------------------------------
+
+async function comentarPost() {
+        const res = await fetch("http://localhost:3000/newPost", {
+        method: "POST",
+        headers: {
+            "Authorization": `Bearer ${token}`,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify()
     })
 }
